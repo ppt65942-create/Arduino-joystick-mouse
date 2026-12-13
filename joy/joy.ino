@@ -1,4 +1,10 @@
 #include <Mouse.h>
+/*gnd==>gnd
+  +5v==>5v
+  vrx==>A0
+  vry==>A1
+  SW==>~3
+  button==>10*/
 const int X = A0;
 const int Y = A1;
 const int SW = 3;
