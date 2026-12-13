@@ -28,9 +28,11 @@ void loop() {
   }
   else {
     int moveY = map(y, 0, 1023, 2, -2);
-    if (y < 450) {int moveY = map(y, 0, 480, 2, 0);}
-    else if (y > 550) {int moveY = map(y, 544, 1023, 0, -2);}
+    if (y < 400) {moveY = map(y, 0, 480, 2, 0);}
+    else if (y > 450 && y < 550 ) {moveY=0;}
+    else {moveY = map(y, 544, 1023, 0, -2);}
     Mouse.move(0, 0, moveY);
+    delay(100);
   }
   if (digitalRead(SW) == LOW) {
     Mouse.press(MOUSE_LEFT);
