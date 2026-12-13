@@ -7,9 +7,9 @@
   button==>10*/
 const int X = A0;
 const int Y = A1;
-const int SW = 3.5;
+const int SW = 3;
 const int MODE = 10;
-const int scroll_radius=3;
+const int scroll_radius=3.5;
 const float sensitivity = 0.023;
 
 void setup() {
