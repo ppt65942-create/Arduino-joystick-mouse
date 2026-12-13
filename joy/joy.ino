@@ -1,0 +1,36 @@
+#include <Mouse.h>
+const int X = A0;
+const int Y = A1;
+const int SW = 3;
+const int MODE = 10;
+const float sensitivity = 0.023;
+
+void setup() {
+  pinMode(MODE, INPUT_PULLUP);
+  pinMode(SW, INPUT_PULLUP);
+  Mouse.begin();
+}
+
+void loop() {
+  int pin10 = digitalRead(MODE);
+  int x = analogRead(X);
+  int y = analogRead(Y);
+  if (pin10 == HIGH) {
+    int moveX = (x - 512) * sensitivity;
+    int moveY = (y - 512) * sensitivity;
+    Mouse.move(moveX, moveY, 0);
+  }
+  else {
+    int moveY = map(y, 0, 1023, 2, -2);
+    if (y < 450) {int moveY = map(y, 0, 480, 2, 0);}
+    else if (y > 550) {int moveY = map(y, 544, 1023, 0, -2);}
+    Mouse.move(0, 0, moveY);
+  }
+  if (digitalRead(SW) == LOW) {
+    Mouse.press(MOUSE_LEFT);
+  }
+  else {
+    Mouse.release(MOUSE_LEFT);
+  }
+  delay(10);
+}
